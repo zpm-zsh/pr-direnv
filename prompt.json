@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-direnv",
+  "name": "direnv",
+  "description": "direnv indicator: shown while a direnv environment is loaded, with the name of the directory that owns it.",
+  "target": "segment",
+  "variable": "pr_direnv",
+  "async": false,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_DIRENV_SYMBOL": {
+      "type": "string",
+      "default": "󱁿",
+      "description": "Symbol before the directory name."
+    }
+  },
+  "variants": [
+    {
+      "id": "active",
+      "description": "A direnv environment is loaded: symbol and the directory name in yellow.",
+      "when": {
+        "envs": "direnv"
+      },
+      "sample": [
+        {
+          "text": "{PR_DIRENV_SYMBOL} ",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        },
+        {
+          "text": "myproject",
+          "style": [
+            "yellow",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "No direnv environment loaded.",
+      "sample": []
+    }
+  ]
+}
